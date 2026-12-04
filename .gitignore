@@ -21,3 +21,6 @@ src/image-analysis-function/.venv/
 # Bicep
 infrastructure/*.json
 !infrastructure/**/*.json
+NUL
+.devcontainer/devcontainer-lock.json
+.devcontainer/devcontainer-lock.json

@@ -1,0 +1,201 @@
+# Devcontainer setup log — uap-clc3-2026
+# Erfasst im Container am 2026-12-04T11:54:05+00:00
+# Quelle: Zustand des laufenden Containers + VS-Code-Server-Logs (/root/.vscode-server/data/logs/20261204T114252).
+# Hinweis: Der Docker-Build-Output (Dev Containers Output-Channel) liegt auf dem Host und ist hier NICHT enthalten.
+
+== Lifecycle-Marker (~/.devcontainer) ==
+.onCreateCommandMarker: 2026-12-04T12:42:46.422596391+01:00
+.postCreateCommandMarker: 2026-12-04T12:42:46.422596391+01:00
+.updateContentCommandMarker: 2026-12-04T12:42:46.422596391+01:00
+
+== Host / Container ==
+Linux 89d4a05534a2 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+CPUs: 8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.9Gi       2.6Gi        50Mi        10Gi        12Gi
+/dev/sdd       1007G   35G  922G   4% /workspaces
+_CONTAINER_USER=root
+_REMOTE_USER=root
+_CONTAINER_USER_HOME=/root
+_REMOTE_USER_HOME=/root
+
+== Container (via docker-outside-of-docker) ==
+89d4a05534a2  localhost/vsc-uap-clc3-2026-d94352fa245f76f5ca789ed6278af7a72ebe726abe05773f8d60578285444196:latest  Up 11 minutes
+
+== Toolchain ==
+$ python3 --version
+Python 3.13.18
+$ python3 -m pip --version
+pip 26.3 from /root/.local/lib/python3.13/site-packages/pip (python 3.13)
+$ az version -o json
+{
+  "azure-cli": "2.94.0",
+  "azure-cli-core": "2.94.0",
+  "azure-cli-telemetry": "1.1.0",
+  "extensions": {}
+}
+$ az bicep version
+Bicep CLI version 0.49.2 (b34271ac51)
+$ func --version
+4.17.0
+$ gh --version
+gh version 2.106.1 (2026-12-04)
+https://github.com/cli/cli/releases/tag/v2.106.1
+$ jq --version
+jq-1.6
+$ docker --version
+Docker version 29.10.1-1, build c48360f51c53d2029ab6721ad4d012f9e14df846
+$ docker compose version
+Docker Compose version v5.8.1
+$ claude --version
+2.1.197 (Claude Code)
+$ node --version
+v18.20.8
+$ npm --version
+10.8.2
+$ git --version
+git version 2.56.1
+
+== postCreateCommand: pip --user Pakete (requirements-dev.txt) ==
+Package                                 Version
+--------------------------------------- ----------
+annotated-types                         0.8.0
+anyio                                   4.16.0
+azure-ai-projects                       2.11.0
+azure-core                              1.41.0
+azure-functions                         2.4.0
+azure-identity                          1.27.0
+azure-storage-blob                      12.31.1
+azurefunctions-extensions-base          1.2.0
+azurefunctions-extensions-bindings-blob 1.1.2
+certifi                                 2026.11.20
+cffi                                    2.1.1
+charset-normalizer                      3.5.3
+cryptography                            50.0.2
+debugpy                                 1.8.22
+h11                                     0.16.0
+httpcore2                               2.18.0
+httpx2                                  2.18.0
+idna                                    3.21
+iniconfig                               2.3.1
+isodate                                 0.7.2
+jiter                                   0.19.0
+MarkupSafe                              3.0.4
+msal                                    1.39.0
+msal-extensions                         1.3.1
+openai                                  3.63.0
+pip                                     26.3
+pluggy                                  1.7.0
+pycparser                               3.12
+pydantic                                2.14.4
+pydantic_core                           2.50.5
+Pygments                                2.21.0
+PyJWT                                   2.15.1
+pytest                                  9.2.0
+requests                                2.34.2
+sniffio                                 1.3.1
+truststore                              0.10.5
+typing_extensions                       4.16.0
+typing-inspection                       0.4.5
+urllib3                                 2.8.0
+Werkzeug                                3.1.9
+
+== Git ==
+fatal: detected dubious ownership in repository at '/workspaces/uap-clc3-2026'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /workspaces/uap-clc3-2026
+
+== VS Code Git.log (Auszug) ==
+2026-12-04 11:42:58.839 [info] [main] Log level: Info
+2026-12-04 11:42:58.839 [info] [main] Validating found git in: "git"
+2026-12-04 11:42:58.839 [info] [main] Using git "2.56.1" from "git"
+2026-12-04 11:42:58.839 [info] [Model][doInitialScan] Initial repository scan started
+2026-12-04 11:42:58.917 [info] > git rev-parse --show-toplevel [156ms]
+2026-12-04 11:42:58.935 [info] fatal: detected dubious ownership in repository at '/workspaces/uap-clc3-2026'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /workspaces/uap-clc3-2026
+2026-12-04 11:42:58.989 [info] > git rev-parse --show-toplevel [16ms]
+2026-12-04 11:42:58.989 [info] fatal: detected dubious ownership in repository at '/workspaces/uap-clc3-2026'
+To add an exception for this directory, call:
+
+== VS Code Bicep.log ==
+2026-12-04 11:46:23.618 [info] Acquiring dotnet runtime...
+2026-12-04 11:46:47.348 [info] Launching Bicep language service...
+2026-12-04 11:46:48.491 [info] Bicep language service started.
+2026-12-04 11:46:48.492 [info] Bicep extension activated in 25.31s.
+2026-12-04 11:46:48.544 [info] Bicep version: 0.49.2 (b34271ac51), OS: LINUX, Architecture: X64
+2026-12-04 11:46:48.544 [info] Running on processId 2264
+
+== DotNet-Acquisition (Bicep-Abhängigkeit), Warnungen ==
+dotnet-install: Failed to get the version using productVersion.txt file. Download link will be parsed instead.
+
+== remoteexthost.log Warnungen ==
+2026-12-04 11:46:28.536 [warning] DiagnosticCollection with name 'Pylance' does already exist.
+2026-12-04 11:46:28.691 [warning] DiagnosticCollection with name 'Pylance' does already exist.
+
+== Arbeitsbaum-Änderungen gegenüber origin (devcontainer) ==
+ M .devcontainer/devcontainer-lock.json
+ M .devcontainer/devcontainer.json
+?? NUL
+?? docs/bergthaler/
+ .devcontainer/devcontainer-lock.json | 5 +++++
+ .devcontainer/devcontainer.json      | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+== Datei 'NUL' im Repo-Root ==
+[localhost]:<port> ssh-ed25519 <öffentlicher Host-Key, entfernt>
+
+== DNS-Check (Vergleich mit Lab-4-Problem "WSL-DNS-Proxy / AAAA") ==
+# /etc/resolv.conf im Devcontainer:
+search fritz.box
+nameserver 10.255.255.254
+# Direkte DNS-Abfragen (3x, Antwortzeit/Anzahl Answers, TO = Timeout 4 s):
+github.com                 10.255.255.254  A: 49/49/58 ms   AAAA: TO, TO, 3465 ms (0 ans)
+github.com                 1.1.1.1         A: 65/59/63 ms   AAAA: 79/55/57 ms (0 ans)
+api.github.com             10.255.255.254  A: 61/44/62 ms   AAAA: TO, TO, 3519 ms (0 ans)
+aka.ms                     10.255.255.254  A: 75/72/77 ms   AAAA: TO, TO, 3522 ms (0 ans)
+ghcr.io                    10.255.255.254  A: 81/43/47 ms   AAAA: TO, TO, 3489 ms (0 ans)
+login.microsoftonline.com  10.255.255.254  A: 71/68/41 ms   AAAA: 68/50/46 ms (11 ans)
+management.azure.com       10.255.255.254  A: 55/47/42 ms   AAAA: 44/42/59 ms (5 ans)
+files.pythonhosted.org     10.255.255.254  A: 75/44/48 ms   AAAA: 88/64/41 ms (5 ans)
+# Auswirkung auf Werkzeuge:
+11499 ms  getent ahosts github.com        |   63 ms  getent ahostsv4 github.com
+11498 ms  getent ahosts api.github.com    |   55 ms  getent ahostsv4 api.github.com
+10337 ms  getent ahosts ghcr.io           |   80 ms  getent ahostsv4 ghcr.io
+   83 ms  getent ahosts management.azure.com
+11790 / 11822 / 10680 ms  curl -sSI https://github.com
+  368 /   376 /   295 ms  curl -4 -sSI https://github.com
+ 3469 ms  python getaddrinfo('api.github.com')
+11887 ms  python urllib GET https://api.github.com/zen
+# Container über docker-outside-of-docker (busybox:1.36): nameserver 10.255.255.254
+github.com nslookup 5 s, ghcr.io nslookup 5 s (jeweils erfolgreich, aber langsam)
+
+== DNS-Fix angewendet (2026-12-04): /etc/resolv.conf im laufenden Container ==
+# nameserver 1.1.1.1 / 8.8.8.8 / 10.255.255.254 (Fallback), options timeout:2 attempts:2
+# Original gesichert unter /root/resolv.conf.wsl-orig
+   65 ms  getent ahosts github.com            (vorher 11499 ms)
+   68 ms  getent ahosts ghcr.io               (vorher 10337 ms)
+314/329/305 ms  curl -sSI https://github.com  (vorher ~11000 ms)
+  385 ms  python urllib GET https://api.github.com/zen (vorher 11887 ms)
+
+== Re-Check nach Windows-Fix (2026-12-04): .wslconfig [wsl2] dnsTunneling=false, wsl --shutdown, Podman-Restart, Reconnect ==
+# /etc/resolv.conf (von Docker neu erzeugt, kein WSL-Proxy mehr):
+search fritz.box
+nameserver 192.168.178.1
+nameserver 10.196.96.49
+# Direkte DNS-Abfragen (3x): AAAA ohne Timeouts
+192.168.178.1  github.com/api.github.com/ghcr.io/aka.ms  A: 40-71 ms   AAAA: 41-50 ms (0 ans)
+10.196.96.49   github.com/api.github.com/ghcr.io/aka.ms  A:  3-36 ms   AAAA:  3-34 ms (0 ans)
+# Werkzeuge:
+   72 ms  getent ahosts github.com          (vor Fix 11499 ms)
+   50 ms  getent ahosts ghcr.io             (vor Fix 10337 ms)
+  107 ms  getent ahosts management.azure.com
+348/337/317 ms  curl -sSI https://github.com (vor Fix ~11000 ms)
+  423 ms  python urllib GET https://api.github.com/zen (vor Fix 11887 ms)
+  716 ms  curl https://pypi.org/simple/pip/
+  423 ms  curl https://management.azure.com/metadata/endpoints
+  753 ms  git ls-remote origin HEAD
+# docker-outside-of-docker (busybox:1.36), gleiche Nameserver: nslookup github.com/ghcr.io/aka.ms je 0,04-0,05 s (vor Fix ~5 s)

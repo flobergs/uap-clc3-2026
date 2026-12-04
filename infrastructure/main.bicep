@@ -6,7 +6,7 @@
 //   - Resource group
 //   - Log Analytics + Application Insights
 //   - Storage account (GPv2) with 'imageanalysis' container + Event Grid topic
-//   - Microsoft Foundry resource (AIServices) + project + gpt-5-mini deployment
+//   - Microsoft Foundry resource (AIServices) + project + gpt-4.1-mini deployment
 //   - Cosmos DB for NoSQL (serverless) — database ImageAnalysis / container results
 //   - Azure Functions app on the Flex Consumption plan (FC1) with system identity —
 //     hosts BOTH the blob-triggered 'AnalyzeImage' and the HTTP upload endpoint
@@ -33,10 +33,10 @@ param rgName string
 param location string
 
 @description('Vision model deployed into the Foundry project.')
-param modelName string = 'gpt-5-mini'
+param modelName string = 'gpt-4.1-mini'
 
-@description('Model version. NOTE: gpt-4o-mini (2024-07-18) is Deprecating and REJECTED for new deployments (verified 2026-11-14) — we default to gpt-5-mini (2025-08-07, GA). Check the deprecations page before the next semester.')
-param modelVersion string = '2025-08-07'
+@description('Model version. NOTE: gpt-4o-mini (2024-07-18) is Deprecating and REJECTED for new deployments (verified 2026-11-14). Upstream default is gpt-5-mini (2025-08-07, GA), but Azure for Students has 0 TPM quota for it in the allowed regions (checked 2026-12-04) — using gpt-4.1-mini (2025-04-14, retirement 2027-04-14, 200K TPM in polandcentral/spaincentral). See docs/bergthaler/region_mit_gemini.md.')
+param modelVersion string = '2025-04-14'
 
 @description('Deployment SKU (GlobalStandard = pay-per-token, cheapest for the exercise).')
 param modelSkuName string = 'GlobalStandard'
@@ -46,7 +46,7 @@ param modelSkuName string = 'GlobalStandard'
 param modelCapacity int = 1
 
 @description('Name of the model deployment inside Foundry (used as the model name in SDK calls).')
-param modelDeploymentName string = 'gpt-5-mini'
+param modelDeploymentName string = 'gpt-4.1-mini'
 
 @description('Shared token for the upload endpoint (X-Upload-Token header), stored as the UPLOAD_TOKEN function app setting. Pass your own (openssl rand -hex 16) so it survives infra redeploys; otherwise a random GUID is used per deployment and must be re-read via "az functionapp config appsettings list".')
 @secure()
